@@ -3,7 +3,6 @@ using System;
 using MyFirstApp;
 using MyFirstApp.Math;
 
-
 public class Program
 {
     private static void Main(string[] args)
@@ -16,7 +15,7 @@ public class Program
         {
             try
             {
-                byte number = 255;
+                byte number = 255;  
                 number += 1;
                 Console.WriteLine(number);
             }
@@ -233,6 +232,26 @@ c:\projects\project1\folder2";
         string path1 = "c:\\projects\\project1\\folder1\nc:\\projects\\project1\\folder3\nc:\\projects\\project1\\folder2";
 
         Console.WriteLine(path1);
+
+
+        // Enums Example
+
+        Console.WriteLine("This is enum example");
+        Console.WriteLine((int)ShippingMethod.Express);
+
+        // If we are getting only the numbers insted of the enum name,
+        // we can cast the enum to int type.
+
+        var methodid = 3;
+
+        Console.WriteLine((ShippingMethod)(methodid));
+
+
+        var methodName = "Express"; // Converting it to enum type
+
+        var shippingMethod = (ShippingMethod)Enum.Parse(typeof(ShippingMethod), methodName);
+        Console.WriteLine(shippingMethod);
+        Console.WriteLine(shippingMethod.GetType());
 
     }
 }
